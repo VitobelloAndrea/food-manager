@@ -1,0 +1,94 @@
+{
+  "fixture_kind": "synthetic_minimized_replay",
+  "fixture_version": 1,
+  "observed_at_utc": "2026-09-04T10:00:00Z",
+  "scope_type": "online_generic",
+  "scope_reference": "synthetic-replay-only",
+  "pages": [
+    {
+      "source_url": "https://spesaonline.esselunga.it/_synthetic/catalog/page-1",
+      "next": "https://spesaonline.esselunga.it/_synthetic/catalog/page-2",
+      "products": [
+        {
+          "id": "syn-ordinary-001",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-ordinary-001",
+          "name": "Pasta di semola",
+          "brand": "Marca sintetica",
+          "package": "500 g",
+          "price": {"current": "1,49", "currency": "EUR", "unit": "2,98 EUR/kg"},
+          "availableOnline": true,
+          "image": "https://spesaonline.esselunga.it/_synthetic/image/syn-ordinary-001.jpg",
+          "ingredients": "Semola di grano duro, acqua",
+          "nutrition": {"energy": "1500 kJ"}
+        },
+        {
+          "id": "syn-promo-002",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-promo-002",
+          "name": "Passata di pomodoro",
+          "brand": "Marca sintetica",
+          "package": "700 g",
+          "price": {"current": "0,99 EUR", "currency": "EUR", "reference": "1,29"},
+          "promotion": {"text": "Promozione sintetica", "start": "2026-09-01", "end": "2026-09-10"},
+          "availableOnline": true
+        },
+        {
+          "id": "syn-unavailable-003",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-unavailable-003",
+          "name": "Riso parboiled",
+          "package": "1 kg",
+          "price": {"current": "2.50", "currency": "EUR"},
+          "availableOnline": false
+        },
+        {
+          "id": "syn-missing-price-004",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-missing-price-004",
+          "name": "Prodotto senza prezzo",
+          "package": "1 pz"
+        },
+        {
+          "id": "syn-malformed-price-005",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-malformed-price-005",
+          "name": "Prodotto con prezzo malformato",
+          "price": {"current": "gratis", "currency": "EUR"}
+        },
+        {
+          "id": "syn-ordinary-001",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-ordinary-001",
+          "name": "Duplicato intenzionale",
+          "price": {"current": "1,49", "currency": "EUR"}
+        }
+      ]
+    },
+    {
+      "source_url": "https://spesaonline.esselunga.it/_synthetic/catalog/page-2",
+      "next": null,
+      "products": [
+        {
+          "id": "syn-locale-006",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-locale-006",
+          "name": "Latte UHT",
+          "brand": null,
+          "package": "1 L",
+          "price": {"current": "EUR 1,35", "currency": "EUR", "unit": "1,35 EUR/l"},
+          "availableOnline": null
+        },
+        {
+          "id": "syn-zero-007",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-zero-007",
+          "name": "Prezzo zero non valido",
+          "price": {"current": "0,00", "currency": "EUR"}
+        },
+        {
+          "id": "syn-negative-008",
+          "url": "https://spesaonline.esselunga.it/_synthetic/product/syn-negative-008",
+          "name": "Prezzo negativo non valido",
+          "price": {"current": "-1,00", "currency": "EUR"}
+        },
+        {
+          "schemaChanged": true,
+          "unexpected": {"amountMaybe": "4,20"}
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Food Manager — Detailed Implementation Plan
 
 Status: executable roadmap  
-Last updated: 2026-09-06  
-Current authorization: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) controls; Step 0.1 remains the first source step
+Last updated: 2026-09-08  
+Current authorization: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) controls; Step 0.1 is closed and Step 0.6 is the active follow-up source step
 
 ## Document role and authority
 
@@ -112,10 +112,13 @@ The filenames use `PP-SS-CC`, where `PP` is phase, `SS` is step, and `CC` is cyc
 
 This phase closes the remaining technical uncertainty without building production connectors. Live checks are deliberately bounded, public, read-only, and free. A successful audit validates the experiment, not the source's legal fitness for a public commercial product.
 
+The operator's 2026-09-08 decision `A` authorizes one new Esselunga follow-up step after Step 0.1. It is a new step, not a reopened Step 0.1 cycle or a fix cycle: Step 0.1 remains `COMPLETE` with source result `NOT_FEASIBLE`. The follow-up must be audited before Step 0.2 can proceed; a negative follow-up result requires another explicit operator routing decision.
+
 | Step | Objective | Principal outputs | Gate |
 |---|---|---|---|
 | **0.1 Esselunga online-data spike** | Determine whether useful online listing/price data can be retrieved reproducibly without accounts or bypassing controls, and classify its actual area scope | Bounded probe, offline fixtures/tests, field/scope evidence, feasibility verdict | Mandatory first step. The experiment must be sound; if no acceptable public online-price path exists, product planning stops for an operator decision because Esselunga is mandatory |
-| **0.2 Carrefour online-data spike** | Validate GTIN-rich products, published online prices, promotion semantics, and optional area context | Bounded probe and report parallel to 0.1 | At least a public generic-online path and clear scope classification |
+| **0.6 Esselunga displayable-detail follow-up** | Test the unrequested GET `/commerce/resources/displayable/detail/code/<code>` pattern against a handful of retained sitemap codes under a fresh, bounded, public GET-only experiment | New isolated probe, offline tests, new local evidence root, field/scope report, feasibility classification | Step 0.1 is `COMPLETE`; operator decision `A` is recorded; the new pair is `READY`; audit `PASS` is required before Step 0.2. A negative result requires another explicit operator routing decision |
+| **0.2 Carrefour online-data spike** | Validate GTIN-rich products, published online prices, promotion semantics, and optional area context | Bounded probe and report | Step 0.6 audit `PASS` with a qualifying Esselunga result, or a later explicit operator routing decision; Carrefour's own public generic-online path and scope must still be established |
 | **0.3 Unes online-data spike** | Validate CAP/store/service context, catalog pagination, price/unit price, promotion, and label fields | Bounded probe and report | Context can be reproduced without account automation or protected-flow bypass |
 | **0.4 Pam online-data spike** | Validate postcode/service-scoped catalog and prices in one covered area | Bounded probe and report | Source is viable or explicitly deferred under the allowed three-retailer fallback |
 | **0.5 Source synthesis and connector ADR** | Compare results, freeze source policies, choose exact private-project access patterns and field contracts | Decision record, source-policy files/specification, Phase 1 prompt pair | Esselunga + Carrefour + Unes accepted; Pam accepted or explicitly deferred by operator; no paid or prohibited dependency. Under the 2026-09-06 decision, production-rights approval is not required for private/internal progression but remains mandatory before public release or commercialization |
@@ -334,6 +337,7 @@ Wave 2 begins with a separate prioritization audit, not automatically after reci
 
 ```text
 0.1 Esselunga spike
+  -> 0.6 Esselunga displayable-detail follow-up
   -> 0.2 Carrefour -> 0.3 Unes -> 0.4 Pam -> 0.5 connector decision
   -> 1.1 foundation -> 1.2 schema -> 1.3 ingestion runtime
   -> 1.4 Esselunga -> 1.5 Carrefour -> 1.6 Unes -> 1.7 Pam
@@ -418,4 +422,4 @@ These are planning ranges, not deadlines. After Steps 0.1, 0.5, 1.8, 2.5, and 3.
 
 ## Immediate next action
 
-Follow [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the one currently authorized action. [Step 0.1](docs/prompt/00-01-01-esselunga-online-data-spike.md) remains the first source implementation under its pre-created [audit prompt](docs/audit/00-01-01-esselunga-online-data-spike-audit.md), but it may begin only when the status snapshot says `READY`. No application scaffold, database, other retailer connector, product matching, UI, or successor prompt is authorized before the independent audit routes the applicable result.
+Follow [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the one currently authorized action. Step 0.1 is closed. The operator has authorized Step 0.6 under its [implementation prompt](docs/prompt/00-06-01-esselunga-displayable-detail-follow-up.md) and [paired audit prompt](docs/audit/00-06-01-esselunga-displayable-detail-follow-up-audit.md); it may begin only when the status snapshot says `READY`. No live probe, Step 0.2 implementation, application scaffold, database, other retailer connector, product matching, UI, or successor prompt is authorized beyond the active prompt's boundary.
