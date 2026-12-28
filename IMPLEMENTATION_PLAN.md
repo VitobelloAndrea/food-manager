@@ -1,8 +1,8 @@
 # Food Manager — Detailed Implementation Plan
 
 Status: executable roadmap  
-Last updated: 2026-09-08  
-Current authorization: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) controls; Step 0.1 is closed and Step 0.6 is the active follow-up source step
+Last updated: 2026-09-09  
+Current authorization: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) controls; Steps 0.1 and 0.6 are closed, and the operator has authorized Step 0.7 as the active authenticated Esselunga discovery step
 
 ## Document role and authority
 
@@ -110,15 +110,18 @@ The filenames use `PP-SS-CC`, where `PP` is phase, `SS` is step, and `CC` is cyc
 
 ## Phase 0 — Source feasibility closure
 
-This phase closes the remaining technical uncertainty without building production connectors. Live checks are deliberately bounded, public, read-only, and free. A successful audit validates the experiment, not the source's legal fitness for a public commercial product.
+This phase closes the remaining technical uncertainty without building production connectors. Live checks are deliberately bounded, read-only, and free. They are public by default; Step 0.7 is the sole current operator-authorized exception for a manually established customer session and dedicated persistent browser profile. A successful audit validates the experiment, not the source's legal fitness for a private full-catalogue job or a public commercial product.
 
-The operator's 2026-09-08 decision `A` authorizes one new Esselunga follow-up step after Step 0.1. It is a new step, not a reopened Step 0.1 cycle or a fix cycle: Step 0.1 remains `COMPLETE` with source result `NOT_FEASIBLE`. The follow-up must be audited before Step 0.2 can proceed; a negative follow-up result requires another explicit operator routing decision.
+The operator's 2026-09-08 decision `A` authorized Step 0.6 after Step 0.1. Both steps are now closed: Step 0.1 is `COMPLETE` with source result `NOT_FEASIBLE`, and Step 0.6 is `COMPLETE` with source result `BLOCKED_BY_CONTEXT` and audit `PASS`.
+
+The operator's 2026-09-09 decision `B` authorizes Step 0.7 as a new, bounded authenticated-browser discovery experiment. This is a narrow exception to the default public-only/customer-session policy: the operator owns the existing account, previously accepted the sales conditions, performs login/2FA and service/store selection manually, and permits one subsequent headless run using a dedicated persistent browser profile outside the repository. The exception does not authorize automated authentication or account management, cookie/token export or replay, access-control bypass, a full-catalogue download, scheduled ingestion, public use, or commercial use. Step 0.7 must be audited before Step 0.2 can proceed; only its frozen prompt defines the exact exception and budgets.
 
 | Step | Objective | Principal outputs | Gate |
 |---|---|---|---|
 | **0.1 Esselunga online-data spike** | Determine whether useful online listing/price data can be retrieved reproducibly without accounts or bypassing controls, and classify its actual area scope | Bounded probe, offline fixtures/tests, field/scope evidence, feasibility verdict | Mandatory first step. The experiment must be sound; if no acceptable public online-price path exists, product planning stops for an operator decision because Esselunga is mandatory |
-| **0.6 Esselunga displayable-detail follow-up** | Test the unrequested GET `/commerce/resources/displayable/detail/code/<code>` pattern against a handful of retained sitemap codes under a fresh, bounded, public GET-only experiment | New isolated probe, offline tests, new local evidence root, field/scope report, feasibility classification | Step 0.1 is `COMPLETE`; operator decision `A` is recorded; the new pair is `READY`; audit `PASS` is required before Step 0.2. A negative result requires another explicit operator routing decision |
-| **0.2 Carrefour online-data spike** | Validate GTIN-rich products, published online prices, promotion semantics, and optional area context | Bounded probe and report | Step 0.6 audit `PASS` with a qualifying Esselunga result, or a later explicit operator routing decision; Carrefour's own public generic-online path and scope must still be established |
+| **0.6 Esselunga displayable-detail follow-up** | Test the unrequested GET `/commerce/resources/displayable/detail/code/<code>` pattern against a handful of retained sitemap codes under a fresh, bounded, public GET-only experiment | New isolated probe, offline tests, new local evidence root, field/scope report, feasibility classification | `COMPLETE`; audit `PASS`, source result `BLOCKED_BY_CONTEXT`; the negative result required the operator decision now recorded for Step 0.7 |
+| **0.7 Esselunga authenticated web-catalogue discovery** | Determine whether an operator-established customer session can be reused headlessly and whether normal web UI navigation exposes batch prices, pagination/catalogue totals, promotions, scope, and a defensible weekly full-catalogue request estimate | Isolated browser-mediated probe, offline fakes/tests, privacy-minimized evidence, session/batch/pagination/estimate report | Step 0.6 is `COMPLETE`; operator decision `B` is recorded; audit `PASS` plus source result `AUTHENTICATED_BATCH_CANDIDATE` is required to qualify the Esselunga technical gate. No full catalogue is authorized |
+| **0.2 Carrefour online-data spike** | Validate GTIN-rich products, published online prices, promotion semantics, and optional area context | Bounded probe and report | Step 0.7 audit `PASS` with source result `AUTHENTICATED_BATCH_CANDIDATE`, or a later explicit operator routing decision; Carrefour's own public generic-online path and scope must still be established |
 | **0.3 Unes online-data spike** | Validate CAP/store/service context, catalog pagination, price/unit price, promotion, and label fields | Bounded probe and report | Context can be reproduced without account automation or protected-flow bypass |
 | **0.4 Pam online-data spike** | Validate postcode/service-scoped catalog and prices in one covered area | Bounded probe and report | Source is viable or explicitly deferred under the allowed three-retailer fallback |
 | **0.5 Source synthesis and connector ADR** | Compare results, freeze source policies, choose exact private-project access patterns and field contracts | Decision record, source-policy files/specification, Phase 1 prompt pair | Esselunga + Carrefour + Unes accepted; Pam accepted or explicitly deferred by operator; no paid or prohibited dependency. Under the 2026-09-06 decision, production-rights approval is not required for private/internal progression but remains mandatory before public release or commercialization |
@@ -126,6 +129,7 @@ The operator's 2026-09-08 decision `A` authorizes one new Esselunga follow-up st
 ### Phase 0 validation gate
 
 - Each live run has a hard request ceiling, sequential access, a declared User-Agent, cache/replay support, and stop-on-401/403/429/CAPTCHA behavior.
+- Step 0.7 is the sole current browser exception: scripted UI actions remain sequential and paced, while unavoidable browser-managed passive subresource concurrency is counted, capped, and reported exactly under its frozen prompt.
 - The evidence distinguishes public online, area/service, unknown, and protected contexts.
 - At least name, retailer ID or stable URL, current price, currency, source, and observation time are available for the mandatory connector candidates, or the project is explicitly re-scoped.
 - No source result is described as permission, official API support, physical shelf price, or real-time stock.
@@ -155,7 +159,7 @@ Gate: offline tests cover success, pagination, duplicate pages, timeouts, 401/40
 
 ### 1.4 Esselunga production connector
 
-Convert the accepted Phase 0 access pattern into a connector. Ingest only the approved public online context and fields. Preserve an explicit scope such as `online_generic`, `online_service_area`, or `unknown_online`; never infer a physical store.
+Convert the accepted Phase 0 access pattern into a connector. Ingest only the source-policy-approved online context and fields. A Step 0.7 result may establish technical feasibility for a private authenticated context but does not itself authorize full-catalogue execution or production use; those require the Step 0.5 source-policy decision and any intervening explicit operator gate. Preserve an explicit scope such as `online_generic`, `online_service_area`, `authenticated_online`, or `unknown_online`; never infer a physical store.
 
 Gate: offline fixtures pass, one manually authorized live smoke run remains within source policy, records load idempotently, sampled prices match the source, and a challenge stops the run rather than invoking a workaround.
 
@@ -338,6 +342,7 @@ Wave 2 begins with a separate prioritization audit, not automatically after reci
 ```text
 0.1 Esselunga spike
   -> 0.6 Esselunga displayable-detail follow-up
+  -> 0.7 Esselunga authenticated web-catalogue discovery
   -> 0.2 Carrefour -> 0.3 Unes -> 0.4 Pam -> 0.5 connector decision
   -> 1.1 foundation -> 1.2 schema -> 1.3 ingestion runtime
   -> 1.4 Esselunga -> 1.5 Carrefour -> 1.6 Unes -> 1.7 Pam
@@ -369,7 +374,7 @@ The production-rights gate is deliberately orthogonal to this private implementa
 
 ### Approved live checks
 
-Live checks must be separately marked/gated, off by default, sequential, budget limited, and manually invoked. They stop on access controls and report exact request count, time, endpoints/categories, cache behavior, warnings, and cost. A live check cannot be required for ordinary development or CI.
+Live checks must be separately marked/gated, off by default, sequential, budget limited, and manually invoked. They stop on access controls and report exact request count, time, endpoints/categories, cache behavior, warnings, and cost. A live check cannot be required for ordinary development or CI. Step 0.7 alone permits counted browser-managed passive subresource concurrency while keeping every scripted UI action sequential; its stricter frozen limits control.
 
 ### Application tests
 
@@ -398,7 +403,7 @@ Each implementation summary and audit report must state:
 
 - No credentials in source, fixtures, logs, prompts, reports, or screenshots.
 - No precise personal address in shared product/price observations.
-- No retailer customer account automation.
+- No automated retailer account creation, login, credential/2FA entry, terms acceptance, or account management. Step 0.7 alone may reuse an operator-established session through its dedicated external browser profile under its frozen privacy, request, and no-bypass limits.
 - No bypass of CAPTCHA, WAF, robots restrictions, authentication, rate limits, or dynamic protection tokens.
 - No rotating proxies or identity/IP evasion.
 - Raw external payloads stay local and gitignored unless an audited source policy permits committing a minimal fixture.
@@ -422,4 +427,4 @@ These are planning ranges, not deadlines. After Steps 0.1, 0.5, 1.8, 2.5, and 3.
 
 ## Immediate next action
 
-Follow [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the one currently authorized action. Step 0.1 is closed. The operator has authorized Step 0.6 under its [implementation prompt](docs/prompt/00-06-01-esselunga-displayable-detail-follow-up.md) and [paired audit prompt](docs/audit/00-06-01-esselunga-displayable-detail-follow-up-audit.md); it may begin only when the status snapshot says `READY`. No live probe, Step 0.2 implementation, application scaffold, database, other retailer connector, product matching, UI, or successor prompt is authorized beyond the active prompt's boundary.
+Follow [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the one currently authorized action. Steps 0.1 and 0.6 are closed. The operator has authorized Step 0.7 under its [implementation prompt](docs/prompt/00-07-01-esselunga-authenticated-web-catalogue-discovery.md) and [paired audit prompt](docs/audit/00-07-01-esselunga-authenticated-web-catalogue-discovery-audit.md); implementation may begin only when the status snapshot says `READY`. No full-catalogue run, scheduled ingestion, Step 0.2 implementation, application scaffold, database, other retailer connector, product matching, UI, or successor prompt is authorized beyond the active frozen prompt.

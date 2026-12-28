@@ -1,14 +1,14 @@
 # Implementation Status
 
-**Last updated:** 2026-09-08  
-**Repository reference:** commit `db79998` (`db79998f62dd5d255e63ae1457f2e37d66f1bb97`); the operator initialized Git after cycle `00-00-02` implementation, so older "unversioned worktree" records predate this repository state  
+**Last updated:** 2026-09-09  
+**Repository reference:** commit `539f445` (`539f445ae771337300a1f9c89765d741068a8a82`) plus the preserved uncommitted, independently audited Step 0.6 worktree and uncommitted Step 0.7 implementation/evidence handoff  
 **Overall stage:** Phase 0 — Source feasibility closure  
-**Active step:** Step 0.6 Esselunga displayable-detail follow-up experiment is **`READY`**; predecessor Step 0.1 is **`COMPLETE`** with fix cycle `00-01-02` audit verdict `PASS` and source result `NOT_FEASIBLE`; GOV-01 governance correction cycle `00-00-02` is `COMPLETE`  
-**Workflow state:** Operator decision `A` was recorded on 2026-09-08; the approved new Step 0.6 prompt pair is `READY`; Step 0.1 remains closed and Step 0.2 stays `GATED` pending a qualifying Step 0.6 audit/result or a later operator routing decision  
-**Green flag:** granted for Step 0.1 by its [independent fix audit report](docs/audit/00-01-02-esselunga-online-data-spike-fix-01-audit-report.md); the GOV-01 correction green flag remains recorded in its [independent fix audit report](docs/audit/00-00-02-implementation-plan-and-workflow-governance-fix-01-audit-report.md)  
+**Active step:** Step 0.7 Esselunga authenticated web-catalogue discovery experiment is **`COMPLETE`** with independent audit verdict `PASS` and source result `BLOCKED_BY_PROTECTION`; Step 0.6 is **`COMPLETE`** with independent audit verdict `PASS` and source result `BLOCKED_BY_CONTEXT`; Step 0.1 remains **`COMPLETE`** with audit `PASS` and source result `NOT_FEASIBLE`  
+**Workflow state:** The sole Step 0.7 preparation stopped on `unexpected_state_changing_behavior` after 22 dispatched GETs and was not retried; discovery was not invoked. The independent audit returned `PASS`, so Step 0.7 is closed. Step 0.2 stays `GATED` because `BLOCKED_BY_PROTECTION` does not qualify its technical gate; an explicit operator routing decision for mandatory Esselunga is now required  
+**Green flag:** granted for Step 0.7 by its [independent audit report](docs/audit/00-07-01-esselunga-authenticated-web-catalogue-discovery-audit-report.md) (verdict `PASS`, source result `BLOCKED_BY_PROTECTION`); granted for Step 0.6 by its [independent audit report](docs/audit/00-06-01-esselunga-displayable-detail-follow-up-audit-report.md) (verdict `PASS`, source result `BLOCKED_BY_CONTEXT`); previously granted for Step 0.1 by its [independent fix audit report](docs/audit/00-01-02-esselunga-online-data-spike-fix-01-audit-report.md); the GOV-01 correction green flag remains recorded in its [independent fix audit report](docs/audit/00-00-02-implementation-plan-and-workflow-governance-fix-01-audit-report.md)  
 **Direct monetary spend:** EUR 0  
-**Operator decision (2026-09-08):** `A` — authorize one more bounded Esselunga experiment. The agreed new step is `0.6`, slug `esselunga-displayable-detail-follow-up`.  
-**Next authorized action:** implement Step 0.6 under its frozen prompt, beginning with offline verification. Do not implement Step 0.2, run a live probe outside the Step 0.6 prompt, or edit Step 0.1 artifacts.
+**Operator decisions:** `A` (2026-09-08) authorized the now-closed Step 0.6; `B` (2026-09-09) authorized the now-consumed Step 0.7 preparation using the operator's existing account and a dedicated external profile. A post-stop request to retry with Chrome was not executed because the frozen cycle permits no retry, and the audit did not execute it either. The operator's standing request for a separately frozen Chrome repeat is carried forward as a future prompt-pair preparation, not a live retry. No full-catalogue retrieval or scheduled ingestion is authorized.  
+**Next authorized action:** an explicit operator routing decision for mandatory Esselunga, which may authorize preparation of a new frozen implementation/audit prompt pair for the requested Chrome-only repeat cycle. Do not retry `00-07-01` preparation/discovery, run a full catalogue, implement Step 0.2, or edit Step 0.1/0.6/0.7 artifacts.
 
 This file is a current snapshot only. Detailed evidence belongs in `docs/summary/` and `docs/audit/`. Workflow rules are in [WORKFLOW.md](WORKFLOW.md); step order and gates are in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
@@ -37,29 +37,30 @@ This file is a current snapshot only. Detailed evidence belongs in `docs/summary
 
 | Field | Current value |
 |---|---|
-| Step | 0.6 — Esselunga displayable-detail follow-up experiment |
-| Predecessor | Step 0.1 is **COMPLETE**; fix audit `PASS`, source result `NOT_FEASIBLE`; operator decision `A` recorded |
-| Cycle | `initial` (`00-06-01`) |
-| State | **READY**; implementation and paired audit prompts exist; implementation has not started |
-| Implementation prompt | [docs/prompt/00-06-01-esselunga-displayable-detail-follow-up.md](docs/prompt/00-06-01-esselunga-displayable-detail-follow-up.md) |
-| Paired audit prompt | [docs/audit/00-06-01-esselunga-displayable-detail-follow-up-audit.md](docs/audit/00-06-01-esselunga-displayable-detail-follow-up-audit.md) |
-| Expected summary | `docs/summary/00-06-01-esselunga-displayable-detail-follow-up.md` |
-| Expected audit report | `docs/audit/00-06-01-esselunga-displayable-detail-follow-up-audit-report.md` |
-| Prompt SHA-256 | Implementation: `374EEDB60C40A8CB4B06C9A2C9E640084662FC033D03A61FF12C8D5E166F1D0E`; audit: `F190A0A281F27080437EE5F45916DE31B99047B11E2E87F198D1BDBAB81C0AB2` |
-| Scope | One manually gated, sequential GET-only invocation; robots first; maximum 10 requests; five fixed retained sitemap codes; new `.local/esselunga-step-00-06-01/` evidence root |
-| Source result | `NOT_RUN`; Step 0.1 `NOT_FEASIBLE` remains historical predecessor evidence and is not reopened |
-| A-008/A-009 | Explicitly carried into the prompt and audit: robots prefix behavior must be tested/documented; any literal count requires its exact extraction expression |
-| Live-request use | `0` for Step 0.6; no live probe was run while creating this pair |
-| Cost ceiling | EUR 0; no billing details, paid/free-trial service, proxy, or CAPTCHA service |
-| Next action | Implement Step 0.6 under the frozen prompt; offline verification precedes its one gated live invocation |
+| Step | 0.7 — Esselunga authenticated web-catalogue discovery experiment |
+| Predecessor | Step 0.6 is **COMPLETE**; independent audit `PASS`, source result `BLOCKED_BY_CONTEXT`; operator decision `B` recorded |
+| Cycle | `initial` (`00-07-01`) |
+| State | **COMPLETE**; the fresh independent audit returned `PASS` on the implementation, the one mandatory-stopped preparation invocation, sanitized evidence, research, summary, and offline verification |
+| Implementation prompt | [docs/prompt/00-07-01-esselunga-authenticated-web-catalogue-discovery.md](docs/prompt/00-07-01-esselunga-authenticated-web-catalogue-discovery.md) |
+| Research report | [docs/research/00-07-01-esselunga-authenticated-web-catalogue-discovery.md](docs/research/00-07-01-esselunga-authenticated-web-catalogue-discovery.md) |
+| Implementation summary | [docs/summary/00-07-01-esselunga-authenticated-web-catalogue-discovery.md](docs/summary/00-07-01-esselunga-authenticated-web-catalogue-discovery.md) |
+| Paired audit prompt | [docs/audit/00-07-01-esselunga-authenticated-web-catalogue-discovery-audit.md](docs/audit/00-07-01-esselunga-authenticated-web-catalogue-discovery-audit.md) |
+| Audit report | [docs/audit/00-07-01-esselunga-authenticated-web-catalogue-discovery-audit-report.md](docs/audit/00-07-01-esselunga-authenticated-web-catalogue-discovery-audit-report.md) — verdict `PASS`, source result `BLOCKED_BY_PROTECTION`, green flag granted |
+| Prompt SHA-256 | Implementation: `B465482C30F76E5565E2DE4903B105197FB5E3DA72B2291FB7B206314D7DF515`; audit: `7E3BF46799A69AF0FAE4C0E8B3BB3A3E342759A1F3F1F873981DE1E39AEEF2B0` |
+| Scope | One headful preparation was invoked and stopped after 22 dispatched GETs, zero redirects, 102 pre-dispatch blocks, zero automated actions/pages/candidates, and no retry; discovery was not invoked; dedicated external profile retained; no full catalogue |
+| Source result | `BLOCKED_BY_PROTECTION`, independently confirmed as the only defensible frozen value; non-qualifying for the Step 0.2 gate |
+| Session/privacy authority | Operator performs login/2FA and service/store selection; browser manages session state implicitly; no credential, cookie/token export/replay, personal-address retention, automated auth/account action, stealth, or bypass |
+| Dependency/cost | Exact direct pin `playwright==1.62.0` in an isolated gitignored environment; installed Edge `152.0.4191.66`; no browser download; EUR 0 |
+| Next action | An explicit operator routing decision for mandatory Esselunga; the operator has requested a separately frozen Chrome repeat cycle, which requires a new prompt pair before any live work. No live retry, successor, or fix pair is authorized |
 
 ## Planned source sequence
 
 | Step | Source | State | Dependency |
 |---|---|---|---|
 | 0.1 | Esselunga | **COMPLETE** via fix cycle `00-01-02`; audit `PASS`, source result `NOT_FEASIBLE` | Closed. The audited initial cycle `00-01-01` remains `FIX_REQUIRED` as historical evidence |
-| 0.6 | Esselunga displayable-detail follow-up | **READY** via `00-06-01`; no implementation or live request yet | Operator decision `A`; Step 0.1 is closed; audit `PASS` required before Step 0.2 routing |
-| 0.2 | Carrefour | `GATED` | Step 0.6 audit `PASS` with a qualifying Esselunga result, or a later explicit operator routing decision |
+| 0.6 | Esselunga displayable-detail follow-up | **COMPLETE** via `00-06-01`; audit `PASS`, source result `BLOCKED_BY_CONTEXT` | Closed. The negative result does not satisfy the Step 0.2 gate |
+| 0.7 | Esselunga authenticated web-catalogue discovery | **COMPLETE** via `00-07-01`; audit `PASS`, source result `BLOCKED_BY_PROTECTION` | Closed. The negative result does not qualify the Step 0.2 technical gate |
+| 0.2 | Carrefour | `GATED` | The Step 0.7 audit returned `PASS` with `BLOCKED_BY_PROTECTION`, not `AUTHENTICATED_BATCH_CANDIDATE`, so the technical gate is not satisfied; an explicit operator routing decision is required |
 | 0.3 | Unes | `GATED` | Step 0.2 audit `PASS` |
 | 0.4 | Pam | `GATED` | Step 0.3 audit `PASS` |
 | 0.5 | Source synthesis and connector ADR | `GATED` | Steps 0.1–0.4 audited; Pam may be explicitly deferred |
@@ -77,11 +78,12 @@ This file is a current snapshot only. Detailed evidence belongs in `docs/summary
 
 ## Active blockers and risks
 
-- **Mandatory Esselunga returned a negative, independently audited source result.** Step 0.1 is `COMPLETE` with `NOT_FEASIBLE`. The operator selected decision `A` on 2026-09-08, and the new Step 0.6 pair is now `READY`. Its implementation must remain within the fresh 10-request GET-only budget and must not reopen Step 0.1.
-- The audited run retrieved and inspected the first-party application bundle. It exposed unsupported GET product-detail (`/commerce/resources/displayable/detail/code/`) and POST product-set/search contract patterns, but no current price payload. The GET detail pattern was identified offline only after the 25-request budget was spent and was never requested; the POST paths were outside the GET/HEAD-only budget. This is the most material residual uncertainty: `NOT_FEASIBLE` describes the responses actually observed, not a proof that no public price is obtainable.
+- **Mandatory Esselunga still has no reproduced price.** Step 0.1 closed with `NOT_FEASIBLE`; Step 0.6 closed with `BLOCKED_BY_CONTEXT`; Step 0.7 implementation stopped during its sole preparation and reports `BLOCKED_BY_PROTECTION`, pending independent audit.
+- Step 0.7's narrow exception is permanently consumed: the dedicated external browser profile is retained, but successful authentication/session reuse was not established and discovery was not invoked. The one-use preparation marker stands and `phase_result` is `NOT_COMPLETED`, so a second preparation and any discovery are structurally impossible in `00-07-01`. No Edge or Chrome retry is authorized in this cycle. Any Chrome repeat requires a new cycle identity, a new frozen prompt pair, fresh evidence/tooling/profile paths, fresh one-use markers and budgets, and operator authorization. Step 0.2 remains `GATED` pending operator routing.
+- The operator's post-run report that the Esselunga page produced errors and login could not be completed is contextual testimony recorded after the fact, not verified evidence of a cause. All 22 dispatched responses were HTTP 200 with no challenge, denial, or redirect, so no retailer-side block was observed; the harness's own 102 pre-dispatch refusals are a plausible but unproven explanation. It must not be relabelled without a new authorized cycle.
+- Weekly full-catalogue extraction remains technically and rights-sensitive. Step 0.7 may estimate its request cost but cannot perform or authorize it; account access and internal use do not by themselves establish systematic extraction, retention, display, redistribution, or commercial rights.
 - Esselunga's location/store entry previously returned a CAPTCHA failure. It was correctly not re-probed and must not be bypassed.
-- Fix-audit finding `A-008` (`MINOR`): the robots matcher requires an agent-token prefix of at least 11 characters, so a shorter prefix group falls back to `*`. Inert against the current `robots.txt` but must not propagate unexamined into Steps 0.2–0.4.
-- Fix-audit finding `A-009` (`MINOR`): bundle route-literal counts are not exactly reproducible because the extraction expression is unstated. Not load-bearing for the classification.
+- Step 0.6 findings A-011/A-012/A-013 were carried into the Step 0.7 implementation and independently confirmed closed by the Step 0.7 audit; this does not repair the historical Step 0.6 source. The Step 0.7 audit raised no blocking or major finding and carried forward `A-001`–`A-009`, of which `A-001` (a latent prepare-phase `NOT_FEASIBLE` classification fallback) and `A-002` (a prepare-phase POST allowlist asymmetry that excludes `catalogue_listing`) matter most to any successor cycle. Neither may be fixed by weakening POST controls to make the page render.
 - A public generic-online price may be usable even when an exact area context is unavailable, but its scope must be proven and labeled.
 - Technical reachability does not establish permission, official support, stability, or a future commercialization right.
 - Git reference `db79998` was created by the operator after the governance fix implementation; frozen prompt hashes remain the controlling byte-integrity evidence.
